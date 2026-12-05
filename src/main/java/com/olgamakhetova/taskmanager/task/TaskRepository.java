@@ -7,5 +7,6 @@ import java.util.Optional;
 
 public interface TaskRepository extends JpaRepository<Task, Long>, JpaSpecificationExecutor<Task> {
 
+    /** Ищет задачу только среди задач указанного пользователя — чужая задача не будет найдена. */
     Optional<Task> findByIdAndUserId(Long id, Long userId);
 }
