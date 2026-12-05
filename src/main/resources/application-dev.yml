@@ -7,3 +7,8 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+
+# Секрет только для разработки и тестов; в облаке задаётся через JWT_SECRET
+app:
+  jwt:
+    secret: dev-only-secret-change-me-0123456789abcdef
