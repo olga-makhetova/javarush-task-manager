@@ -60,6 +60,7 @@ public class Task {
         this.dueDate = dueDate;
     }
 
+    /** Заменяет изменяемые поля задачи и обновляет время изменения. */
     public void update(String title, String description, TaskStatus status, LocalDate dueDate) {
         this.title = title;
         this.description = description;
