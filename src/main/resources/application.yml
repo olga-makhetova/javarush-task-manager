@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: taskmanager
+  profiles:
+    default: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
