@@ -20,6 +20,6 @@ CREATE TABLE tasks (
     CONSTRAINT fk_tasks_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
 );
 
--- Typical queries: a user's tasks filtered by status and/or by due date
+-- Типичные запросы: задачи пользователя с фильтром по статусу и/или сроку
 CREATE INDEX idx_tasks_user_status ON tasks (user_id, status);
 CREATE INDEX idx_tasks_user_due_date ON tasks (user_id, due_date);

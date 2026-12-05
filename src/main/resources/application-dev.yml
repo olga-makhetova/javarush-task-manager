@@ -1,4 +1,4 @@
-# Local development: in-memory H2 in PostgreSQL mode
+# Локальная разработка: H2 в памяти в режиме совместимости с PostgreSQL
 spring:
   datasource:
     url: jdbc:h2:mem:taskmanager;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
