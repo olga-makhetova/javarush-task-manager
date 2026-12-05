@@ -1,0 +1,11 @@
+# Cloud (Neon PostgreSQL): all values come from environment variables
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+server:
+  port: ${PORT:8080}

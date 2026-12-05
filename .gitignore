@@ -1,5 +1,5 @@
-# Course materials (saved lecture pages) - not for publication
-doc/rush/
+# Internal project documents (incl. course materials) - not for publication
+doc/
 
 # Claude service files
 .claude/
