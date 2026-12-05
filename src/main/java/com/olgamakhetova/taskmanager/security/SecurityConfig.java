@@ -17,6 +17,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 
 import javax.crypto.SecretKey;
@@ -26,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 /**
  * Безопасность REST API: без сессий и CSRF, вход и проверка состояния открыты, остальное требует
  * JWT в заголовке {@code Authorization: Bearer ...}. Токен подписывается и проверяется общим секретом (HS256).
+ * Каждый запрос пишется в лог фильтром {@link RequestLoggingFilter}.
  */
 @Configuration
 @EnableWebSecurity
@@ -43,6 +45,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/auth/**", "/actuator/health").permitAll()
                         .anyRequest().authenticated())
+                .addFilterBefore(new RequestLoggingFilter(), BearerTokenAuthenticationFilter.class)
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(jwtAuthenticationConverter())))
                 .build();
     }
