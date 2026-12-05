@@ -1,0 +1,16 @@
+doc/
+
+# Gradle / build
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets / local config
+.env
+*.local
+application-local.*
