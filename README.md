@@ -1,8 +1,15 @@
 # Task Manager
 
-Spring Boot (Java 25, Gradle) REST API for managing personal tasks: registration/login with JWT,
-task CRUD with filtering by status and due date, Actuator metrics, request logging, Docker, CI/CD.
+REST API на Spring Boot (Java 25, Gradle) для управления личными задачами: регистрация и вход по JWT,
+CRUD задач с фильтрацией по статусу и сроку, метрики Actuator, логирование запросов, Docker, CI/CD.
 
-Project documentation: [doc/PLAN.md](doc/PLAN.md) (in Russian).
+Статус: в разработке.
 
-Status: work in progress.
+## Локальный запуск
+
+```
+./gradlew bootRun        # профиль "dev": H2 в памяти
+./gradlew build
+```
+
+Нужен JDK 25.
