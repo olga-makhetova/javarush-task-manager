@@ -16,6 +16,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.time.LocalDate;
 
+/** Задача пользователя: название, описание, статус и необязательный срок выполнения. */
 @Entity
 @Table(name = "tasks")
 public class Task {

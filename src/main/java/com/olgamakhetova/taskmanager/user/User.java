@@ -11,6 +11,7 @@ import jakarta.persistence.Table;
 
 import java.time.Instant;
 
+/** Пользователь системы: логин (email), имя, хеш пароля и роль. Владелец своих задач. */
 @Entity
 @Table(name = "users")
 public class User {
