@@ -10,6 +10,7 @@ import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Проверяет репозиторий задач на H2 с реальной схемой из миграции Flyway. */
 @DataJpaTest
 class TaskRepositoryTest {
 
@@ -19,6 +20,7 @@ class TaskRepositoryTest {
     @Autowired
     TaskRepository tasks;
 
+    /** Задача сохраняется со статусом по умолчанию TODO и находится только у своего владельца. */
     @Test
     void savesTaskAndFindsItOnlyForItsOwner() {
         User owner = users.save(new User("a@example.com", "A", "hash"));
