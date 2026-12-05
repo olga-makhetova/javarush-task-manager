@@ -1,0 +1,21 @@
+# Course materials (saved lecture pages) - not for publication
+doc/rush/
+
+# Claude service files
+.claude/
+CLAUDE.md
+
+# Gradle / build
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secrets / local config
+.env
+*.local
+application-local.*
