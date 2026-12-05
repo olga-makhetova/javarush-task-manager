@@ -1,4 +1,4 @@
-# Cloud (Neon PostgreSQL): all values come from environment variables
+# Облако (Neon PostgreSQL): все значения берутся из переменных окружения
 spring:
   datasource:
     url: ${DATABASE_URL}
