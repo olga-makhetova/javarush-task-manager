@@ -1,10 +1,11 @@
-# CI/CD: сборка и тесты на каждый push в main и на каждый pull request;
-# после успешной сборки в main — деплой в облако (Render).
+# CI/CD: сборка и тесты на каждый pull request и на push в develop и deploy;
+# после успешной сборки в ветке deploy — деплой в облако (Render).
+# Работа идёт в develop; чтобы выложить версию, develop сливается в deploy.
 name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [develop, deploy]
   pull_request:
 
 permissions:
@@ -43,8 +44,8 @@ jobs:
     name: Деплой в Render
     runs-on: ubuntu-latest
     needs: [build, docker]
-    # Только после слияния в main, не для pull request
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Только для push в ветку deploy, не для pull request
+    if: github.event_name == 'push' && github.ref == 'refs/heads/deploy'
     env:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
     steps:
