@@ -13,3 +13,17 @@ CRUD задач с фильтрацией по статусу и сроку, м�
 ```
 
 Нужен JDK 25.
+
+## Запуск в Docker
+
+```
+docker compose up --build    # приложение + PostgreSQL, профиль prod, http://localhost:8080
+```
+
+Только образ приложения:
+
+```
+docker build -t taskmanager .
+docker run -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://host/db -e DATABASE_USERNAME=... \
+  -e DATABASE_PASSWORD=... -e JWT_SECRET=<не короче 32 символов> taskmanager
+```
