@@ -1,0 +1,29 @@
+# Локальный запуск в профиле prod: приложение + PostgreSQL.
+# Нужен, чтобы проверить Docker-образ и миграции Flyway на настоящем PostgreSQL до выкладки в облако.
+#   docker compose up --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: taskmanager
+      POSTGRES_USER: taskmanager
+      POSTGRES_PASSWORD: taskmanager
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskmanager -d taskmanager"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/taskmanager
+      DATABASE_USERNAME: taskmanager
+      DATABASE_PASSWORD: taskmanager
+      # Значение по умолчанию — только для локального запуска; в облаке задаётся свой секрет
+      JWT_SECRET: ${JWT_SECRET:-local-compose-secret-change-me-0123456789abcdef}

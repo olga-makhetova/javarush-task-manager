@@ -36,6 +36,11 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+// Обычный jar не нужен: собирается только исполняемый (bootJar), так проще копировать в Docker-образ
+tasks.named('jar') {
+    enabled = false
+}
+
 tasks.named('test') {
     useJUnitPlatform()
 }

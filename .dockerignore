@@ -1,0 +1,13 @@
+.git
+.gradle
+build
+out
+.idea
+.vscode
+doc
+.claude
+CLAUDE.md
+.env
+*.md
+Dockerfile
+docker-compose.yml
