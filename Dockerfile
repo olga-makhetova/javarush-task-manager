@@ -14,7 +14,7 @@ RUN ./gradlew --no-daemon bootJar -x test
 FROM eclipse-temurin:25-jre
 RUN useradd --system --create-home app
 WORKDIR /app
-COPY --from=build /workspace/build/libs/*.jar app.jar
+COPY --from=build /workspace/build/libs/app.jar app.jar
 USER app
 
 # Профиль prod: подключение к БД и секрет JWT берутся из переменных окружения
