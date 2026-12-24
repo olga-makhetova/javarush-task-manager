@@ -3,6 +3,10 @@ spring:
     name: taskmanager
   profiles:
     default: dev
+  jpa:
+    # Сессия Hibernate закрывается вместе с транзакцией сервиса: запросы к БД не выполняются
+    # при формировании ответа, а соединение не занято на весь HTTP-запрос
+    open-in-view: false
 
 management:
   endpoints:
