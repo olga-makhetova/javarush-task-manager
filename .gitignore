@@ -10,7 +10,5 @@ out/
 *.iml
 .vscode/
 
-# Secrets / local config
+# Секреты: локальные значения переменных окружения (образец — .env.example)
 .env
-*.local
-application-local.*
