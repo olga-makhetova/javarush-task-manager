@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: taskmanager
+  profiles:
+    default: dev
+  jpa:
+    # Сессия Hibernate закрывается вместе с транзакцией сервиса: запросы к БД не выполняются
+    # при формировании ответа, а соединение не занято на весь HTTP-запрос
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+  endpoint:
+    health:
+      # Подробности состояния видны только аутентифицированным; без токена — просто статус
+      show-details: when-authorized
+
+info:
+  app:
+    name: Task Manager
+    description: REST API для управления личными задачами
+
+app:
+  jwt:
+    ttl: 1h

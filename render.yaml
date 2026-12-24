@@ -1,0 +1,21 @@
+# Описание сервиса для Render (Blueprint): веб-сервис из Dockerfile на бесплатном тарифе.
+# Автодеплой отключён: деплой запускает GitHub Actions по deploy hook после успешной сборки в main.
+# Ветку не указываем — берётся та, из которой создан Blueprint (позже переключается на main в настройках).
+services:
+  - type: web
+    name: taskmanager
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /actuator/health
+    envVars:
+      # Данные подключения к Neon вводятся вручную при создании Blueprint (в репозитории их нет)
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      # Секрет для подписи JWT Render генерирует сам
+      - key: JWT_SECRET
+        generateValue: true
