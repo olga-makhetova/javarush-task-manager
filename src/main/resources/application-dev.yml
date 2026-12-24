@@ -8,7 +8,9 @@ spring:
     hibernate:
       ddl-auto: validate
 
-# Секрет только для разработки и тестов; в облаке задаётся через JWT_SECRET
+# Секрет JWT берётся из JWT_SECRET; если он не задан, при каждом запуске создаётся случайный
+# (токены после перезапуска недействительны). В профиле prod такого разрешения нет.
 app:
   jwt:
-    secret: dev-only-secret-change-me-0123456789abcdef
+    secret: ${JWT_SECRET:}
+    generate-secret-if-missing: true

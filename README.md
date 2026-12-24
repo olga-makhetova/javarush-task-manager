@@ -124,10 +124,12 @@ curl "$URL/api/tasks?status=TODO&sortBy=DUE_DATE&direction=ASC" -H "Authorizatio
 |---|---|
 | `DATABASE_URL` | адрес БД: `jdbc:postgresql://хост/база?sslmode=require` |
 | `DATABASE_USERNAME`, `DATABASE_PASSWORD` | учётные данные БД |
-| `JWT_SECRET` | секрет подписи токенов, не короче 32 символов |
+| `JWT_SECRET` | секрет подписи токенов, не короче 32 символов (сгенерировать: `openssl rand -base64 32`) |
 | `PORT` | порт приложения (по умолчанию 8080) |
 
-В профиле `dev` переменные не нужны: используется база H2 в памяти и тестовый секрет.
+В профиле `dev` переменные не нужны: используется база H2 в памяти, а секрет JWT создаётся случайным при каждом
+запуске (после перезапуска ранее выданные токены перестают действовать). В профиле `prod` без `JWT_SECRET`
+приложение не запустится. Секреты в репозитории не хранятся.
 
 ## Запуск
 
@@ -138,9 +140,10 @@ curl "$URL/api/tasks?status=TODO&sortBy=DUE_DATE&direction=ASC" -H "Authorizatio
 ./gradlew build       # сборка и тесты
 ```
 
-Через Docker (приложение и PostgreSQL, профиль prod):
+Через Docker (приложение и PostgreSQL, профиль prod). Сначала создайте файл с настройками по образцу:
 
 ```
+cp .env.example .env     # укажите DB_PASSWORD и JWT_SECRET
 docker compose up --build
 ```
 
@@ -154,8 +157,8 @@ docker run -p 8080:8080 -e DATABASE_URL=jdbc:postgresql://host/db -e DATABASE_US
 
 ## Тесты
 
-`./gradlew build` запускает 19 тестов: репозиторий задач, REST-API задач (создание, фильтры, изоляция
-пользователей, ошибки), регистрация и вход, доступ к Actuator, логирование запросов, запуск приложения.
+`./gradlew build` запускает 23 теста: репозиторий задач, REST-API задач (создание, фильтры, изоляция
+пользователей, ошибки), регистрация и вход, доступ к Actuator, логирование запросов, правила для секрета JWT, запуск приложения.
 
 ## CI/CD и деплой
 
